@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.lord.projecte_no_limits.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "mixins.projecte_no_limits.refmap.json",
+  "mixins": [
+    "MixinKnowledgeDefaultImpl",
+    "MixinTransmutationInventory",
+    "MixinEMCHelper",
+    "MixinSlotOutput",
+    "MixinSlotConsume",
+    "MixinTransmutationContainer",
+    "MixinSetEmcCMD",
+    "MixinTransmutation"
+  ],
+  "client": [
+    "MixinTransmutationEMCFormatter",
+    "MixinToolTipEvent"
+  ],
+  "server": []
+}
