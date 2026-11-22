@@ -3,6 +3,7 @@ package com.lord.projecte_no_limits.command;
 import com.lord.projecte_no_limits.ProjectENoLimits;
 import com.lord.projecte_no_limits.bigemc.BigEmc;
 import com.lord.projecte_no_limits.item.BigItemEmc;
+import com.lord.projecte_no_limits.item.BigCraftingEmc;
 import com.lord.projecte_no_limits.net.PacketBigItems;
 import moze_intel.projecte.api.ProjectEAPI;
 import moze_intel.projecte.api.capabilities.IKnowledgeProvider;
@@ -81,6 +82,7 @@ public class CommandPnlEmc extends CommandBase {
         } else {
             BigItemEmc.set(key, parse(sender, arg));
         }
+        BigCraftingEmc.recalculate();
         BigItemEmc.refreshTomeCache();
         ProjectENoLimits.NETWORK.sendToAll(new PacketBigItems(BigItemEmc.snapshot()));
     }

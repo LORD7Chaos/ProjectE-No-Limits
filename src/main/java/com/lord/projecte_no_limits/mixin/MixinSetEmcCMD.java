@@ -3,6 +3,7 @@ package com.lord.projecte_no_limits.mixin;
 import com.lord.projecte_no_limits.ProjectENoLimits;
 import com.lord.projecte_no_limits.bigemc.BigEmc;
 import com.lord.projecte_no_limits.item.BigItemEmc;
+import com.lord.projecte_no_limits.item.BigCraftingEmc;
 import com.lord.projecte_no_limits.net.PacketBigItems;
 import moze_intel.projecte.network.commands.SetEmcCMD;
 import net.minecraft.command.CommandException;
@@ -70,6 +71,7 @@ public abstract class MixinSetEmcCMD {
 
         ci.cancel();
         BigItemEmc.set(BigItemEmc.keyOf(name, meta), value);
+        BigCraftingEmc.recalculate();
         BigItemEmc.refreshTomeCache();
         ProjectENoLimits.NETWORK.sendToAll(new PacketBigItems(BigItemEmc.snapshot()));
         sender.sendMessage(new TextComponentTranslation("pe.command.set.success", name, value.toString()));

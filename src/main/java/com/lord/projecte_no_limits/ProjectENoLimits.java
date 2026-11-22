@@ -2,6 +2,7 @@ package com.lord.projecte_no_limits;
 
 import com.lord.projecte_no_limits.command.CommandPnlEmc;
 import com.lord.projecte_no_limits.item.BigItemEmc;
+import com.lord.projecte_no_limits.item.BigCraftingEmc;
 import com.lord.projecte_no_limits.net.PacketBigItems;
 import com.lord.projecte_no_limits.net.PacketReserve;
 import net.minecraftforge.fml.common.Mod;
@@ -26,6 +27,7 @@ public class ProjectENoLimits {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         BigItemEmc.load();
+        BigCraftingEmc.recalculate();
         event.registerServerCommand(new CommandPnlEmc());
     }
 }

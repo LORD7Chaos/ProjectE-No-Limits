@@ -2,6 +2,9 @@ package com.lord.projecte_no_limits;
 
 import com.lord.projecte_no_limits.bigemc.BigEmc;
 import com.lord.projecte_no_limits.item.BigItemEmc;
+import com.lord.projecte_no_limits.item.BigCraftingEmc;
+import moze_intel.projecte.api.event.EMCRemapEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import com.lord.projecte_no_limits.net.PacketBigItems;
 import com.lord.projecte_no_limits.net.PacketReserve;
 import moze_intel.projecte.api.ProjectEAPI;
@@ -21,6 +24,12 @@ import java.util.UUID;
 public class ServerEvents {
 
     private static final Map<UUID, BigInteger> LAST_SENT = new HashMap<>();
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void onEmcRemap(EMCRemapEvent event) {
+        BigCraftingEmc.recalculate();
+        ProjectENoLimits.NETWORK.sendToAll(new PacketBigItems(BigItemEmc.snapshot()));
+    }
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {

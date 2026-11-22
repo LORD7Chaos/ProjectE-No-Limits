@@ -32,17 +32,18 @@ public final class BigItemEmc {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
     private static volatile Map<String, BigInteger> values = Collections.emptyMap();
+    private static volatile Map<String, BigInteger> derived = Collections.emptyMap();
 
     private BigItemEmc() {
     }
 
     public static boolean isEmpty() {
-        return values.isEmpty();
+        return values.isEmpty() && derived.isEmpty();
     }
 
     public static BigInteger get(ItemStack stack) {
         Map<String, BigInteger> map = values;
-        if (map.isEmpty() || stack == null || stack.isEmpty()) {
+        if (map.isEmpty() && derived.isEmpty() || stack == null || stack.isEmpty()) {
             return null;
         }
         ResourceLocation name = stack.getItem().getRegistryName();
@@ -50,8 +51,26 @@ public final class BigItemEmc {
             return null;
         }
         BigInteger v = map.get(name.toString() + ":" + stack.getMetadata());
-        return v != null ? v : map.get(name.toString());
+        if (v == null) v = map.get(name.toString());
+        if (v != null) return v;
+        return lookup(derived, stack);
     }
+
+    public static String stackKey(ItemStack stack) {
+        if (stack == null || stack.isEmpty() || stack.getItem().getRegistryName() == null) return null;
+        return stack.getItem().getRegistryName().toString() + ":" + stack.getMetadata();
+    }
+
+    public static BigInteger lookup(Map<String, BigInteger> map, ItemStack stack) {
+        String key = stackKey(stack);
+        if (key == null) return null;
+        BigInteger value = map.get(key);
+        return value != null ? value : map.get(stack.getItem().getRegistryName().toString());
+    }
+
+    public static BigInteger manualValue(ItemStack stack) { return lookup(values, stack); }
+    public static Map<String, BigInteger> manualValues() { return new HashMap<>(values); }
+    public static void setDerived(Map<String, BigInteger> result) { derived = Collections.unmodifiableMap(new HashMap<>(result)); }
 
     public static boolean isBig(ItemStack stack) {
         return get(stack) != null;
@@ -106,7 +125,9 @@ public final class BigItemEmc {
 
     public static Map<String, String> snapshot() {
         Map<String, String> out = new HashMap<>();
-        for (Map.Entry<String, BigInteger> e : values.entrySet()) {
+        Map<String, BigInteger> combined = new HashMap<>(derived);
+        combined.putAll(values);
+        for (Map.Entry<String, BigInteger> e : combined.entrySet()) {
             out.put(e.getKey(), e.getValue().toString());
         }
         return out;
@@ -123,11 +144,14 @@ public final class BigItemEmc {
             } catch (NumberFormatException ignored) {
             }
         }
-        values = copy;
+        // Network snapshots contain both manual and derived values. Keep them as
+        // client-visible mappings; never persist them as user overrides.
+        values = Collections.emptyMap();
+        derived = Collections.unmodifiableMap(copy);
     }
 
     public static void appendTo(List<ItemStack> list) {
-        for (String key : values.keySet()) {
+        for (String key : snapshot().keySet()) {
             String[] p = key.split(":");
             if (p.length < 2) {
                 continue;
@@ -170,7 +194,15 @@ public final class BigItemEmc {
         try (Reader r = Files.newBufferedReader(f.toPath(), StandardCharsets.UTF_8)) {
             Map<String, String> raw = GSON.fromJson(r, new TypeToken<Map<String, String>>() {
             }.getType());
-            replaceAll(raw == null ? Collections.<String, String>emptyMap() : raw);
+            Map<String, BigInteger> manual = new LinkedHashMap<>();
+            if (raw != null) for (Map.Entry<String, String> entry : raw.entrySet()) {
+                try {
+                    BigInteger number = new BigInteger(entry.getValue());
+                    if (number.signum() > 0) manual.put(entry.getKey(), number);
+                } catch (NumberFormatException ignored) { }
+            }
+            values = manual;
+            derived = Collections.emptyMap();
             refreshTomeCache();
         } catch (IOException | RuntimeException e) {
             System.err.println("[ProjectE No Limits] could not read " + f + ": " + e);
@@ -179,7 +211,9 @@ public final class BigItemEmc {
 
     private static void save() {
         try (Writer w = Files.newBufferedWriter(file().toPath(), StandardCharsets.UTF_8)) {
-            GSON.toJson(snapshot(), w);
+            Map<String, String> manual = new HashMap<>();
+            for (Map.Entry<String, BigInteger> e : values.entrySet()) manual.put(e.getKey(), e.getValue().toString());
+            GSON.toJson(manual, w);
         } catch (IOException e) {
             System.err.println("[ProjectE No Limits] could not write big item EMC file: " + e);
         }
