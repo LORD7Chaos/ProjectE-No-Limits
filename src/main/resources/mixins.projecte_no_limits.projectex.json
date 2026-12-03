@@ -9,7 +9,8 @@
     "MixinPersonalEMC",
     "MixinContainerTableBase",
     "MixinTileLink",
-    "MixinTilePowerFlower"
+    "MixinTilePowerFlower",
+    "MixinTileCollector"
   ],
   "client": [
     "MixinEMCFormat",

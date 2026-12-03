@@ -3,3 +3,16 @@ pnl.emc.postfix.24=Septillion
 pnl.emc.postfix.27=Octillion
 pnl.emc.postfix.30=Nonillion
 pnl.emc.postfix.33=Decillion
+
+advancements.projecte_no_limits.compact_sun=The power of the sun in your hands
+advancements.projecte_no_limits.compact_sun.description=Don't stare at it for too long..
+advancements.projecte_no_limits.blinded_by_the_light=Blinded By The Light
+advancements.projecte_no_limits.blinded_by_the_light.description=You were warned.
+tile.projecte_no_limits.compact_sun.name=Compact Sun
+tile.projecte_no_limits.compact_sun.tooltip=The power of the sun in a single block.
+tile.projecte_no_limits.compact_sun.tooltip2=When put above or below certain blocks, multiplies their output by %s.
+death.attack.walk_on_sun=%s tried to walk on the sun
+death.attack.walk_on_sun.player=%s tried to walk on the sun whilst fighting %s
+death.attack.stare_at_sun=%s decided staring at the sun was a good idea
+death.attack.stare_at_sun.player=%s decided to stare at the sun whilst fighting %s
+itemGroup.projecte_no_limits=ProjectE No Limits

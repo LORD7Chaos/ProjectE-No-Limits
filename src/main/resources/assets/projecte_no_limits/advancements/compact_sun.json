@@ -1,0 +1,41 @@
+{
+  "parent": "projecte:philosophers_stone",
+  "criteria": {
+    "compact_sun": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "projecte_no_limits:compact_sun"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "title": {
+      "translate": "advancements.projecte_no_limits.compact_sun"
+    },
+    "description": {
+      "translate": "advancements.projecte_no_limits.compact_sun.description"
+    },
+    "icon": {
+      "item": "projecte_no_limits:compact_sun"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "announce_to_chat": true,
+    "show_toast": true
+  },
+  "requirements": [
+    [
+      "compact_sun"
+    ]
+  ],
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "projectex"
+    }
+  ]
+}

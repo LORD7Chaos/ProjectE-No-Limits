@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "HSH",
+    "SYS",
+    "HSH"
+  ],
+  "key": {
+    "Y": {
+      "item": "projectex:matter",
+      "data": 8
+    },
+    "S": {
+      "item": "projectex:final_star"
+    },
+    "H": {
+      "item": "projectex:final_star_shard"
+    }
+  },
+  "result": {
+    "item": "projecte_no_limits:compact_sun"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "projectex"
+    }
+  ]
+}

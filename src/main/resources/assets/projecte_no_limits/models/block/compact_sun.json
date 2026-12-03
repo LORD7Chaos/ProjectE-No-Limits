@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "projecte_no_limits:blocks/sun"
+  }
+}

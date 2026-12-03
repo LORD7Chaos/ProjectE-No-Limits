@@ -2,13 +2,11 @@ package com.lord.projecte_no_limits.mixin;
 
 import net.minecraftforge.fml.common.Loader;
 import zone.rong.mixinbooter.ILateMixinLoader;
-import zone.rong.mixinbooter.MixinLoader;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @SuppressWarnings("deprecation")
-@MixinLoader
 public class PNLMixinLoader implements ILateMixinLoader {
 
     public static final String CORE_CONFIG = "mixins.projecte_no_limits.json";

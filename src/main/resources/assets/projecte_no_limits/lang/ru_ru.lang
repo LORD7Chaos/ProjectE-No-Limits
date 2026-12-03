@@ -3,3 +3,16 @@ pnl.emc.postfix.24=септиллион
 pnl.emc.postfix.27=октиллион
 pnl.emc.postfix.30=нониллион
 pnl.emc.postfix.33=дециллион
+
+tile.projecte_no_limits.compact_sun.name=Компактное солнце
+tile.projecte_no_limits.compact_sun.tooltip=Сила солнца в одном блоке.
+tile.projecte_no_limits.compact_sun.tooltip2=При размещении над или под определёнными блоками умножает их производительность на %s.
+advancements.projecte_no_limits.compact_sun=Сила солнца в твоих руках
+advancements.projecte_no_limits.compact_sun.description=Не смотри на него слишком долго...
+advancements.projecte_no_limits.blinded_by_the_light=Ослеплённый светом
+advancements.projecte_no_limits.blinded_by_the_light.description=Тебя предупреждали.
+death.attack.walk_on_sun=%s попытался пройти по солнцу
+death.attack.walk_on_sun.player=%s попытался пройти по солнцу, сражаясь с %s
+death.attack.stare_at_sun=%s решил, что смотреть на солнце — хорошая идея
+death.attack.stare_at_sun.player=%s решил посмотреть на солнце, сражаясь с %s
+itemGroup.projecte_no_limits=ProjectE No Limits

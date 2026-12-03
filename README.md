@@ -42,3 +42,6 @@ Note: values that ProjectE *calculates* from recipes are still long; only values
 
 ## Command (OP)
 `/pnlemc add | remove | set <n>` / `/pnlemc itememc <n|clear>` (silent, see the normal EMC displays) - `n` can be any size, e.g. `/pnlemc add 10000000000000000000000000`.
+
+## Compact Sun
+Ported from ProjectExpansion (Donovan_DMC, MIT; see LICENSE-ProjectExpansion.txt). Uses the original sun texture and both recipes, with ProjectEX 1.12.2 metadata. Compact Sun is registered only when ProjectEX is installed: the block, item, creative tab, recipes, advancements and player effects are unavailable otherwise. Put the sun directly below a Power Flower or above a ProjectEX Collector. Config: `config/projecte_no_limits_sun.cfg`. The Power Flower preserves overflow in NBT, including while its owner is offline. Collector transfers remain bounded by ProjectE's 1.12.2 long API. Based on the 1.16.5 implementation.
